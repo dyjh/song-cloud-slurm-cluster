@@ -1,0 +1,4 @@
+/*! 
+ Build based on gin-vue-admin 
+ Time : 1795949167000 */
+import{F as e,S as t,Y as n}from"./087AC4D233B64EB0vue.runtime.esm-bundler.wiulPJRg.js";import r from"./087AC4D233B64EB0pubPlug.BoAINOmJ.js";e();var i={__name:`pubPlug`,setup(e){return(e,i)=>(n(),t(r))}};export{i as default};

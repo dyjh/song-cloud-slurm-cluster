@@ -1,11 +1,13 @@
 软件：凇云超算集群服务平台
-版本：v1.1.1
-构建日期：2026-11-25 19:00:32 Asia/Shanghai
-Git HEAD：7dcf2bc6a99fff82976689105143716a12d93a17
-管理端：npm run build（production），平台版本 v1.1.1
-用户端：npm run build（vue-tsc + Vite），包版本 1.1.1
+版本：v1.2.1
+构建日期：2026-11-29 18:49:09 Asia/Shanghai
+Git HEAD：cbb18d0081894fd4dc80d6631441919b13d944aa
+源码状态：上述提交 + 本次平台版本更新（4 个文件，尚未提交）
+管理端：npm run build（production），平台版本 v1.2.1
+用户端：npm run build（vue-tsc + Vite），包版本 1.2.1
 服务端：Go 1.25.9 / linux amd64 / CGO_ENABLED=1 / trimpath / stripped
 最低 glibc：2.34
 节点工具：probe + cluster-runtime / linux amd64 / CGO_ENABLED=0 / 静态链接，manifest SHA256 核验通过
-服务端 SHA256：9f4ebd7b058dc3fecc41044aea20ae8cae06ff9c824b628a8a0ead201c80636f
+服务端 SHA256：ad652b6ef1e2ef8e898f38398a1b5693460c77a01b72954b4e8b1d4073f3a511
+菜单权限手动 SQL：deploy/sql/20261129-ai-conversation-debug.sql
 未部署、未启动服务、未执行数据库迁移
