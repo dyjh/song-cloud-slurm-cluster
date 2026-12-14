@@ -1,12 +1,14 @@
 软件：凇云超算集群服务平台
-版本：v1.2.0
-构建日期：2026-11-29 19:21:24 Asia/Shanghai
-Git HEAD：cbb18d0081894fd4dc80d6631441919b13d944aa
-源码状态：上述提交 + 当前工作区的平台版本更正与部署辅助文件清理（尚未提交）
-管理端：npm run build（production），平台版本 v1.2.0
-用户端：npm run build（vue-tsc + Vite），包版本 1.2.0
+版本：v1.3.0
+构建日期：2026-12-15 01:25:23 Asia/Shanghai
+Git HEAD：42363e0484fe43896a4b01286fb41d5272ea1350
+源码状态：hpc 分支已提交的干净工作区
+管理端：npm run build（production），平台版本 v1.3.0，入口 /
+用户端：npm run build（vue-tsc + Vite），包版本 1.3.0，入口 /
 服务端：Go 1.25.9 / linux amd64 / CGO_ENABLED=1 / trimpath / stripped
 最低 glibc：2.34
-节点工具：保留既有 probe + cluster-runtime / linux amd64 / CGO_ENABLED=0 / 静态链接，manifest SHA256 核验通过
-服务端 SHA256：5787918b4b73f1f51e99bca6e387d5812c64567c0d8b6196758e321b2ff4e280
-未部署、未启动服务、未执行数据库迁移
+节点工具：节点探针 1.3.0 和 cluster-runtime 随服务端构建，Linux amd64 静态链接，两份清单的 SHA-256 已核验
+服务端 SHA256：a1ef619f6d82849739ff8a1688735f4e0a4d950203c36e1c8fae7302a04bd1ff
+探针 SHA256：5632301c8398b04cc538c910737daca4113e531491a4a461021409334c082a41
+cluster-runtime SHA256：7ba6e5c1c0350a0397dec6bbc8e29fca63ed5819b522f54a69f00530ac98286b
+构建范围：本地发布包

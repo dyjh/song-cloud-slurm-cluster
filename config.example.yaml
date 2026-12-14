@@ -89,6 +89,8 @@ email:
 
 # system configuration
 system:
+    # AI、知识库、支付等凭据共用，独立于登录签名。仅在私有 YAML 中填写 32 个随机字节的标准 Base64 编码。
+    master-key: ""
     env: local # 修改为public可以关闭路由日志输出，并隐藏平台配置中的 LDAP/OpenVPN/Slurm 配置页签
     ip: "" # 主服务对计算节点可访问的IP，用于探针回传地址
     addr: 8888
@@ -304,6 +306,7 @@ tencent:
         login: "2222997"
         reset-phone: "2223523"
         reset-password: "2226611"
+        trial-application: ""
 
 # 跨域配置
 # 需要配合 server/initialize/router.go -> `Router.Use(middleware.CorsByRules())` 使用
@@ -321,8 +324,6 @@ cors:
           expose-headers: Content-Length, Access-Control-Allow-Origin, Access-Control-Allow-Headers, Content-Type
           allow-credentials: true # 布尔值
 ai-helper:
-    # 32随机字节的Base64；部署时通过私密配置提供，不放入版本控制。
-    master-key: ""
     # Linux私有目录，服务账号拥有、0700；不能位于公开附件目录内。
     knowledge-directory: /var/lib/hpc-manager/ai-knowledge
 mcp:

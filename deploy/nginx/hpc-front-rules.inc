@@ -17,6 +17,16 @@ location ^~ /assets/ {
     try_files $uri =404;
 }
 
+# 微信支付和退款通知使用公网 HTTPS 地址。若配置了 system.router-prefix，请在路径前加上该前缀。
+location ~ ^/payments/wechat/(notify|refund-notify)$ {
+    limit_except POST { deny all; }
+    proxy_pass http://127.0.0.1:8888;
+    proxy_set_header Host $http_host;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_intercept_errors off;
+    access_log off;
+}
+
 location ^~ /client-api/ {
     # 末尾无 /：保留完整路径、查询参数和请求体供后端验签。
     proxy_pass http://127.0.0.1:8888;

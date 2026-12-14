@@ -1,7 +1,7 @@
 <div align="center">
   <img src="dist/logo.png" width="88" alt="SongCloud Data" />
   <h1>SongCloud HPC Cluster Service Platform</h1>
-  <p>SongCloud HPC · v1.2.0</p>
+  <p>SongCloud HPC · v1.3.0</p>
   <p>Resource management, job services and user workspaces for Slurm clusters</p>
   <p>Go · Gin · Vue 3 · TypeScript · MySQL · Redis</p>
   <p><a href="README.md">简体中文</a> | English</p>
@@ -62,9 +62,9 @@ Monitor the cluster in the administration console and work in the browser client
 | Monitoring | Node probe deployment, status, CPU / memory / disk / GPU metrics and history, alert configuration |
 | Cluster components | Role-specific preflight checks, configuration validation, deployment steps, verification and uninstall; task progress, logs and failure details |
 | Partitions and resources | Slurm partitions, user partition permissions, CPU-core and GPU-card quotas, partition default CPUs per GPU |
-| Users and teams | Business users, account status, trials, team membership, password maintenance, LDAP and VPN permissions |
+| Users and teams | Business users, account status, trial applications and reviews, trial periods, team membership, password maintenance, LDAP and VPN permissions |
 | Storage quotas | Default and per-user storage ceilings, XFS user quotas; soft threshold derived as 90% of the hard ceiling, rounded up |
-| Billing and reports | CPU core-hour and GPU card-hour pricing, user billing multipliers, wallet and compute-credit transactions, job costs, storage billing settings |
+| Billing and reports | CPU core-hour and GPU card-hour pricing, user billing multipliers, top-ups and refunds, wallet and compute-credit transactions, job costs, storage billing settings |
 | Applications | Software versions, submission templates, GUI launch entries and runtime parameters |
 | AI assistant | Provider connections, model offerings, token / cache / web-search pricing, per-turn budgets, concurrency, Skills and RAG knowledge bases |
 | Image generation | OpenAI and Qwen image APIs; model, size, quality and per-image pricing; available in chat once enabled and configured |
@@ -79,7 +79,7 @@ Monitor the cluster in the administration console and work in the browser client
 | File manager | Browse, upload, download, create, edit, rename and delete; bulk copy and cut/move; submit scripts; storage usage and ceiling beside the window title |
 | Terminal | Operate on a Login node as the current system user, with directory isolation as configured |
 | Task details | Job queries, status, resource usage, fees, node information, cancellation and a partition-permission dialog |
-| Wallet and teams | Balance, compute credits and transactions; team information and membership requests |
+| Wallet and teams | Balance top-ups, compute credits, transaction history, team information and membership requests |
 | Profile | Personal details and account security; personal `.ovpn` download for authorized users |
 | AI assistant | Conversations, configured tools and knowledge retrieval; image generation when an image model is configured |
 
@@ -119,7 +119,7 @@ Cluster deployment runs as a sequence of background steps. The task center prese
 ### Package layout
 
 ```text
-v1.2.0/
+v1.3.0/
 ├─ server                 # Linux amd64 backend
 ├─ dist/                  # Production admin assets
 ├─ front-dist/            # Production user-client assets
@@ -157,7 +157,7 @@ Examples use `/www/wwwroot/hpc_manager_server`, HTTP port `80` for administratio
 
 ### Upload and verify
 
-Upload all contents of `v1.2.0/` to an empty directory at `/www/wwwroot/hpc_manager_server/`, keeping the folder structure. The `server` executable is ready to use; no extraction is needed.
+Upload all contents of `v1.3.0/` to an empty directory at `/www/wwwroot/hpc_manager_server/`, keeping the folder structure. The `server` executable is ready to use; no extraction is needed.
 
 ```bash
 cd /www/wwwroot/hpc_manager_server
@@ -177,6 +177,7 @@ Edit the corresponding settings in `config.yaml` and retain the other fields.
 ```yaml
 system:
   addr: 8888
+  master-key: "Replace with a separately generated Base64 key"
   router-prefix: ""
   db-type: mysql
   use-redis: true
@@ -203,9 +204,9 @@ Run `openssl rand -base64 32` separately for each secret:
 | --- | --- |
 | `jwt.signing-key` | Administrator token signing; replace the example default |
 | `front.jwt-signing-key` | Client token signing; Base64 encoding of at least 32 random bytes |
-| `ai-helper.master-key` | AI provider credential encryption; Base64 encoding of 32 random bytes, required before configuring AI |
+| `system.master-key` | Encrypts AI provider, knowledge base and payment credentials. Use 32 random bytes encoded as Base64. |
 
-Keep generated secrets stable and private. In particular, changing an existing `ai-helper.master-key` prevents decryption of stored provider credentials.
+Set `system.master-key` only in the private server YAML file. Do not supply it through an environment variable. Keep the original key safe so the server can decrypt stored credentials.
 
 `use-cron` controls business scheduled tasks. Check the required job synchronization and billing schedules before going live. The three-hour licensing refresh runs independently. `system.env: public` also hides some platform-setting tabs; it is not merely a generic production-mode switch.
 
@@ -373,7 +374,7 @@ Review version and migration requirements, stop the service, replace the appropr
 | Pages load but APIs return 404 | Nginx roots, stripping admin `/api/`, and preserving client `/client-api/` |
 | Client login, signatures or terminal rejected | `front.enabled`, Redis, secrets, browser Origin, proxy Host, clock and WebSocket forwarding |
 | Licensing service unreachable | Backend DNS, outbound HTTPS, certificate trust, proxy and service availability; an internal DNS zone may override public resolution |
-| AI credentials cannot be saved/decrypted | Correct `ai-helper.master-key` format and whether an existing key was replaced |
+| AI, knowledge base or payment credentials cannot be saved or decrypted | Correct `system.master-key` format and whether an existing key was replaced |
 | File manager or terminal fails | UID / GID resolution, shared paths, permissions, Login access; `required` isolation also needs the isolation tool and OS capabilities |
 | Jobs remain queued or update slowly | Actual Slurm pending reason, node state, user permissions/quotas and platform synchronization settings |
 
