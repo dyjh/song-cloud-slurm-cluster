@@ -1,4 +1,0 @@
-/*! 
- Build based on gin-vue-admin 
- Time : 1797268954000 */
-import{t as e}from"./087AC4D233B64EB0objectSpread2.Cp9FhHJ8.js";import{t}from"./087AC4D233B64EB0asyncToGenerator.BVcl5FgL.js";import{tt as n}from"./087AC4D233B64EB0user.DWprNx9H.js";var r=`/platform/payment-config`,i=`/finance/recharge-orders`;function a(e,t){return o.apply(this,arguments)}function o(){return o=t(function*(t,r,i={}){let a=yield n(e(e({url:t,method:r},i),{},{silentError:!0,donNotShowLoading:!0}));if(a.code!==0)throw Error(a.msg||`请求未成功`);return a.data}),o.apply(this,arguments)}var s=()=>a(r,`get`),c=e=>a(r,`put`,{data:e}),l=e=>a(r+`/validate`,`post`,{data:e}),u=e=>a(i,`get`,{params:e}),d=(e,t=!1)=>a(i+`/`+encodeURIComponent(e),`get`,{params:{refresh:t}}),f=(e,t)=>a(i+`/`+encodeURIComponent(e)+`/refunds`,`post`,{data:t});export{c as a,f as i,d as n,l as o,u as r,s as t};

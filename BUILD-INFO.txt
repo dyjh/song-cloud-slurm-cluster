@@ -1,14 +1,14 @@
 软件：凇云超算集群服务平台
-版本：v1.3.0
-构建日期：2026-12-15 01:25:23 Asia/Shanghai
-Git HEAD：42363e0484fe43896a4b01286fb41d5272ea1350
-源码状态：hpc 分支已提交的干净工作区
-管理端：npm run build（production），平台版本 v1.3.0，入口 /
-用户端：npm run build（vue-tsc + Vite），包版本 1.3.0，入口 /
-服务端：Go 1.25.9 / linux amd64 / CGO_ENABLED=1 / trimpath / stripped
+版本：v1.3.1
+构建日期：2026-12-17 20:13:41 Asia/Shanghai
+Git HEAD：a5a30232a47ed2d016c710eec89d6291924aee6c
+源码状态：hpc 分支，含本地改动
+管理端：npm run build（production），平台版本 v1.3.1，入口 /
+用户端：npm run build（vue-tsc + Vite），包版本 1.3.1，入口 /
+服务端：go1.25.9 / linux amd64 / CGO_ENABLED=1 / trimpath / stripped
 最低 glibc：2.34
-节点工具：节点探针 1.3.0 和 cluster-runtime 随服务端构建，Linux amd64 静态链接，两份清单的 SHA-256 已核验
-服务端 SHA256：a1ef619f6d82849739ff8a1688735f4e0a4d950203c36e1c8fae7302a04bd1ff
-探针 SHA256：5632301c8398b04cc538c910737daca4113e531491a4a461021409334c082a41
-cluster-runtime SHA256：7ba6e5c1c0350a0397dec6bbc8e29fca63ed5819b522f54a69f00530ac98286b
+节点工具：节点探针 1.3.1 和 cluster-runtime，Linux amd64
+服务端 SHA256：5b1a4d9db28200306aa1b9c8eccf6becd06e2efd15e11d84b836cd5b23aa8e2f
+探针 SHA256：deb522ad430733933aa831261b5bf7992a9d7914cf1908775d4beb241d1fd13d
+cluster-runtime SHA256：b1417b0080b8862d5a53d0a25a95ca36d29864c5cc12926e12373174567bb1f4
 构建范围：本地发布包

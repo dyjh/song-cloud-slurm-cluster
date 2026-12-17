@@ -1,11 +1,11 @@
 {
-  "version": "1.3.0",
+  "version": "1.3.1",
   "artifacts": [
     {
       "os": "linux",
       "arch": "amd64",
       "filename": "hpc-node-probe-linux-amd64",
-      "sha256": "5632301c8398b04cc538c910737daca4113e531491a4a461021409334c082a41"
+      "sha256": "deb522ad430733933aa831261b5bf7992a9d7914cf1908775d4beb241d1fd13d"
     }
   ]
 }

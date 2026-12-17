@@ -1,0 +1,4 @@
+/*! 
+ Build based on gin-vue-admin 
+ Time : 1797509556000 */
+import{tt as e}from"./087AC4D233B64EB0user.BNQuVe0C.js";var t=t=>e({url:`/billing/teams`,method:`get`,params:t,donNotShowLoading:!0,silentError:!0}),n=(t,n)=>e({url:`/billing/team-statistics`,method:`get`,params:t,signal:n,donNotShowLoading:!0,silentError:!0}),r=t=>e({url:`/billing/teams`,method:`post`,data:t,silentError:!0}),i=t=>e({url:`/billing/members`,method:`get`,params:{teamId:t},donNotShowLoading:!0,silentError:!0}),a=t=>e({url:`/billing/members/remove`,method:`post`,data:t,silentError:!0});export{a,t as i,i as n,n as r,r as t};
